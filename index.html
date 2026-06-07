@@ -6,16 +6,17 @@
   <title>Mappie</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js" defer></script>
   <script src="firebase.js" type="module" defer></script>
   <script src="login.js" type="module" defer></script>
   <script src="game.js" type="module" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 </head>
 <body>
   <div id="auth-container">
     <h2>Mappie</h2>
-    <input type="email" id="login-email" placeholder="Email" />
-    <input type="password" id="login-password" placeholder="Password" />
+    <input type="email" id="login-email" placeholder="Email" aria-label="Email" />
+    <input type="password" id="login-password" placeholder="Password" aria-label="Password" />
     <button id="login-btn">Login</button>
     <button id="google-login-btn">Login with Google</button>
     <p>No account? <a href="#" id="signup-link">Sign up</a></p>
@@ -23,8 +24,8 @@
 
   <div id="signup-container" style="display:none;">
     <h2>Sign Up</h2>
-    <input type="email" id="signup-email" placeholder="Email" />
-    <input type="password" id="signup-password" placeholder="Password" />
+    <input type="email" id="signup-email" placeholder="Email" aria-label="Email" />
+    <input type="password" id="signup-password" placeholder="Password" aria-label="Password" />
     <button id="register-btn">Create Account</button>
     <p>Have an account? <a href="#" id="login-link">Log in</a></p>
   </div>
@@ -56,6 +57,7 @@
           list="country-suggestions"
           placeholder="Type a country name…"
           autocomplete="off"
+          aria-label="Country guess"
         />
         <datalist id="country-suggestions"></datalist>
         <button id="submit-btn">Submit Guess</button>
@@ -65,7 +67,5 @@
       <div id="game-over-section" style="display:none;"></div>
     </div>
   </div>
-
-  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </body>
 </html>
