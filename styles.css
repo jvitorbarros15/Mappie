@@ -521,6 +521,229 @@ button:active {
   color: var(--accent-gold) !important;
 }
 
+/* Result card styling */
+.result-card {
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.result-correct {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.result-wrong {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.result-flag {
+  width: 80px;
+  height: 50px;
+  object-fit: contain;
+  margin: 12px auto;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.result-verdict {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.result-country {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-teal);
+  margin: 12px 0;
+}
+
+.result-distance {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 8px 0;
+}
+
+.result-points {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-gold);
+  margin-top: 12px;
+}
+
+/* Badge styling */
+.fire-badge {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(245, 158, 11, 0.1) 100%);
+  color: var(--accent-gold);
+  font-weight: 700;
+  font-size: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  margin-left: 8px;
+}
+
+.streak-badge {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
+  color: #3b82f6;
+  font-weight: 700;
+  font-size: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  margin-left: 8px;
+}
+
+/* Game over styling */
+.game-over-header {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.game-over-header h2 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.final-score {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  color: var(--accent-gold);
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+/* Leaderboard styling */
+.rounds-table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.rounds-table thead {
+  background-color: rgba(20, 184, 166, 0.1);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.rounds-table th {
+  padding: 12px;
+  text-align: left;
+  color: var(--accent-teal);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+}
+
+.rounds-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(20, 184, 166, 0.1);
+  color: var(--text-secondary);
+}
+
+.row-correct {
+  background-color: rgba(34, 197, 94, 0.05);
+}
+
+.row-wrong {
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+.my-row {
+  background-color: rgba(20, 184, 166, 0.15);
+  border-left: 3px solid var(--accent-teal);
+}
+
+.leaderboard-panel {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.leaderboard-table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.leaderboard-table thead {
+  background-color: rgba(20, 184, 166, 0.1);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.leaderboard-table th {
+  padding: 12px;
+  text-align: left;
+  color: var(--accent-teal);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+}
+
+.leaderboard-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(20, 184, 166, 0.1);
+  color: var(--text-secondary);
+}
+
+/* Tabs styling */
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid rgba(20, 184, 166, 0.1);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin: 0;
+  width: auto;
+  box-shadow: none;
+}
+
+.tab-btn:hover {
+  color: var(--accent-teal);
+  transform: none;
+  box-shadow: none;
+}
+
+.tab-btn.active {
+  color: var(--accent-teal);
+  border-bottom-color: var(--accent-teal);
+}
+
+.tab-content {
+  padding: 16px 0;
+}
+
+.tab-content.show {
+  display: block;
+}
+
+.no-scores {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 32px 16px;
+  font-size: 14px;
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
   #auth-container,

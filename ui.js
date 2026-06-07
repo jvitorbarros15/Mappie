@@ -8,7 +8,7 @@ function getRank(score) {
 export function renderRoundCounter(round, total, score, onFire) {
   document.getElementById("round-counter").textContent = `Round ${round} / ${total}`;
   document.getElementById("score-display").textContent =
-    `Score: ${score.toLocaleString()}` + (onFire ? "  🔥 ON FIRE!" : "");
+    `Score: ${score.toLocaleString()}` + (onFire ? "  ON FIRE!" : "");
 }
 
 export function renderGuessInput(countries) {
@@ -61,20 +61,20 @@ export function renderResult({ correct, distanceKm, pointsEarned, country, strea
   el.style.display = "block";
 
   const streakMsg = onFire
-    ? `<span class="fire-badge">🔥 ON FIRE! ×1.5 (Streak: ${streak})</span>`
+    ? `<span class="fire-badge">ON FIRE! ×1.5 (Streak: ${streak})</span>`
     : streak > 1
     ? `<span class="streak-badge">Streak: ${streak}</span>`
     : "";
 
   el.innerHTML = correct
     ? `<div class="result-card result-correct">
-        <p class="result-verdict">✅ Correct!</p>
+        <p class="result-verdict">Correct!</p>
         <img src="${country.flag}" class="result-flag" alt="${country.name}" />
         <p class="result-country">${country.name}</p>
         <p class="result-points">+${pointsEarned.toLocaleString()} pts ${streakMsg}</p>
        </div>`
     : `<div class="result-card result-wrong">
-        <p class="result-verdict">❌ Wrong</p>
+        <p class="result-verdict">Wrong</p>
         <img src="${country.flag}" class="result-flag" alt="${country.name}" />
         <p class="result-country">${country.name}</p>
         <p class="result-distance">~${distanceKm.toLocaleString()} km away</p>
@@ -97,7 +97,7 @@ export function renderGameOver({ score, roundResults, bestScores, cumulScores, u
       <td>${i + 1}</td>
       <td>${r.country}</td>
       <td>${r.guess || "—"}</td>
-      <td>${r.correct ? "✅" : `❌ ~${r.distanceKm.toLocaleString()} km`}</td>
+      <td>${r.correct ? "Correct" : `~${r.distanceKm.toLocaleString()} km`}</td>
       <td>+${r.pointsEarned.toLocaleString()}</td>
     </tr>`
     )
