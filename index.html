@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://unpkg.com/leaflet/dist/leaflet.js" defer></script>
+  <script src="theme.js" type="module" defer></script>
   <script src="firebase.js" type="module" defer></script>
   <script src="login.js" type="module" defer></script>
   <script src="game.js" type="module" defer></script>
@@ -35,7 +36,10 @@
 
   <div id="profile-container" style="display:none;">
     <span id="user-email"></span>
-    <button id="logout-btn">Logout</button>
+    <div style="display: flex; gap: 12px; width: 100%;">
+      <button id="theme-toggle-btn" style="flex: 1;">🌙 Dark</button>
+      <button id="logout-btn" style="flex: 1;">Logout</button>
+    </div>
   </div>
 
   <div id="game-container" style="display:none;">
