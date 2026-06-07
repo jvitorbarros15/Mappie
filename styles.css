@@ -1,220 +1,628 @@
-/* General body styling */
+/* Dark Atlas Design System - Mappie Game UI */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Root colors and typography */
+:root {
+  --bg-primary: #040508;
+  --bg-secondary: #0a0e15;
+  --bg-tertiary: #111720;
+  --accent-teal: #14B8A6;
+  --accent-gold: #F59E0B;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: rgba(20, 184, 166, 0.2);
+  --grid-color: rgba(15, 23, 42, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.8);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Monaco", "Courier New", monospace;
+}
+
+/* Body and page base */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #eaf7fc;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column; /* Stack elements vertically */
-    align-items: center;
-    height: 100vh;
+  font-family: var(--font-ui);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 16px;
+  overflow-x: hidden;
+  background-image:
+    linear-gradient(135deg, rgba(20, 184, 166, 0.02) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(20, 184, 166, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
 }
 
-/* Welcome container styling */
-#profile-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    margin-bottom: 20px; /* Add spacing between the welcome message and the game */
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
+/* Auth container styling */
+#auth-container,
+#signup-container {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  padding: 48px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
 }
 
-/* Welcome message */
-#profile-container h2 {
-    font-size: 20px;
-    color: #00796b;
-    margin-bottom: 10px;
+/* Auth container headings */
+#auth-container h2,
+#signup-container h2 {
+  background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 32px;
+  letter-spacing: -0.5px;
 }
 
-/* Logout button styling */
-#logout-btn {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background-color: #d32f2f;
-    color: #ffffff;
-    border: none;
-    border-radius: 5px;
-    padding: 5px 10px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+/* Input fields */
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 12px 0;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  transition: all var(--transition);
 }
 
-#logout-btn:hover {
-    background-color: #b71c1c;
+input[type="email"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--accent-teal);
+  background-color: rgba(20, 184, 166, 0.05);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
 }
 
-/* Game container styling */
-#game-container {
-    text-align: center;
-    width: 95%;
-    max-width: 800px;
-    padding: 20px;
-    border: 2px solid #00796b;
-    border-radius: 10px;
-    background-color: #ffffff;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+  color: var(--text-muted);
 }
 
-/* Map styling */
-.map {
-    width: 100%;
-    height: 500px;
-    margin: 20px 0;
-    border: 2px solid #00796b;
-    border-radius: 8px;
-}
-
-/* Buttons */
+/* Button base styling */
 button {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-    background-color: #00796b;
-    color: #ffffff;
-    border: none;
-    border-radius: 5px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+  width: 100%;
+  padding: 12px 24px;
+  margin: 12px 0;
+  background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-teal) 100%);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
 }
 
 button:hover {
-    background-color: #004d40;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(20, 184, 166, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
 }
 
 /* Google login button */
 #google-login-btn {
-    background-color: #db4437;
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold) 100%);
 }
 
 #google-login-btn:hover {
-    background-color: #a33327;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+}
+
+/* Profile container */
+#profile-container {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+}
+
+#profile-container span {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* Logout button */
+#logout-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  font-size: 14px;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.8) 0%, rgba(185, 28, 28, 0.8) 100%);
+  width: auto;
+  margin: 0;
+  z-index: 1000;
+}
+
+#logout-btn:hover {
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.6);
+}
+
+/* Game container */
+#game-container {
+  text-align: center;
+  width: 100%;
+  max-width: 1200px;
+  padding: 32px;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  display: none;
+  backdrop-filter: blur(10px);
+}
+
+/* Start screen */
+#start-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 32px;
+}
+
+#start-screen h1 {
+  background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 64px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -1px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+#start-screen p {
+  color: var(--text-secondary);
+  font-size: 18px;
+  max-width: 400px;
+  line-height: 1.8;
+  animation: fadeInUp 0.8s ease-out 0.1s both;
+}
+
+#start-game-btn {
+  width: auto;
+  padding: 16px 48px;
+  font-size: 18px;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+/* Play screen */
+#play-screen {
+  display: none;
+}
+
+/* HUD container */
+#hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: var(--bg-primary);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+}
+
+#round-counter,
+#score-display {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent-teal);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Map container */
+#guess-map {
+  width: 100%;
+  height: 500px;
+  margin: 24px 0;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  filter: blur(5px);
+  transition: filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  box-shadow: var(--shadow-md);
+}
+
+#guess-map.active {
+  filter: none !important;
+  pointer-events: all;
+}
+
+/* Guess section */
+#guess-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+#guess-input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  transition: all var(--transition);
+}
+
+#guess-input:focus {
+  outline: none;
+  border-color: var(--accent-teal);
+  background-color: rgba(20, 184, 166, 0.05);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+#guess-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Datalist styling */
+#country-suggestions {
+  display: none;
+}
+
+#guess-input::-webkit-calendar-picker-indicator {
+  color: var(--accent-teal);
+}
+
+/* Result section */
+#result-section {
+  margin-top: 24px;
+  padding: 24px;
+  background-color: var(--bg-primary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  display: none;
+  animation: slideInUp 0.4s ease-out;
+}
+
+#result-section.show {
+  display: block;
 }
 
 #country-name {
-    font-size: 20px;
-    margin: 10px 0;
-    font-weight: bold;
-    color: #00796b;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-teal);
+  margin-bottom: 12px;
 }
 
 #score {
-    font-size: 18px;
-    margin: 10px 0;
-    color: #00796b;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--accent-gold);
+  font-weight: 600;
+  margin: 12px 0;
 }
 
 #result {
-    margin-top: 20px;
-    font-size: 18px;
-    font-weight: bold;
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-top: 12px;
 }
 
 .countdown {
-    font-size: 24px;
-    margin: 10px 0;
-    color: #d32f2f;
-    font-weight: bold;
+  font-family: var(--font-mono);
+  font-size: 32px;
+  color: var(--accent-gold);
+  font-weight: 700;
+  margin: 24px 0;
+  animation: pulse 1s ease-in-out infinite;
 }
 
-/* Keep the start button centered and clear */
-#start-container {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    z-index: 10; /* Ensure the button stays above other elements */
+/* Game over section */
+#game-over-section {
+  margin-top: 32px;
+  padding: 32px;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  display: none;
+  animation: slideInUp 0.6s ease-out;
 }
 
-/* Style the start button */
-#start-game {
-    background-color: #ff9800;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 15px 30px;
-    font-size: 18px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+#game-over-section.show {
+  display: block;
 }
 
-#start-game:hover {
-    background-color: #e65100;
+#game-over-section h3 {
+  font-size: 28px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* Blur effect ONLY on the map */
-#guess-map {
-    filter: blur(5px);
-    transition: filter 0.5s ease-in-out;
-    pointer-events: none; /* Prevent interactions while blurred */
+#game-over-section p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
 }
 
-/* Remove blur when active */
-#guess-map.active {
-    filter: none !important;
-    pointer-events: all;
+#final-score {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  color: var(--accent-gold);
+  font-weight: 700;
+  margin: 20px 0;
 }
 
-/* Center the auth and signup containers */
-#auth-container, #signup-container {
-    background-color: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    padding: 30px;
-    width: 350px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+#rank-badge {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin: 16px 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-/* Form heading */
-#auth-container h2, #signup-container h2 {
-    font-size: 24px;
-    color: #00796b;
-    margin-bottom: 20px;
+/* Rank badge colors */
+.rank-explorer {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.05) 100%);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
-/* Input fields */
-input[type="email"], input[type="password"] {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #b2dfdb;
-    border-radius: 5px;
-    font-size: 16px;
-    box-sizing: border-box;
+.rank-navigator {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.05) 100%);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
-/* Links */
-a {
-    color: #00796b;
-    text-decoration: none;
-    font-size: 14px;
+.rank-cartographer {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.2) 0%, rgba(20, 184, 166, 0.05) 100%);
+  color: var(--accent-teal);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 0 16px rgba(20, 184, 166, 0.3);
 }
 
-a:hover {
-    text-decoration: underline;
+.rank-geographer {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(245, 158, 11, 0.05) 100%);
+  color: var(--accent-gold);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.3);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(20, 184, 166, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(20, 184, 166, 0.5);
+  }
+}
+
+/* Leaflet map overrides for dark theme */
+.leaflet-container {
+  background-color: var(--bg-tertiary) !important;
+  font-family: var(--font-ui);
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+}
+
+.leaflet-popup-content {
+  color: var(--text-primary);
+}
+
+.leaflet-popup-tip {
+  background-color: var(--bg-secondary);
+}
+
+.leaflet-control {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 8px !important;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(10, 14, 21, 0.8) !important;
+  color: var(--text-muted) !important;
+}
+
+.leaflet-control a {
+  color: var(--accent-teal) !important;
+}
+
+.leaflet-control a:hover {
+  color: var(--accent-gold) !important;
 }
 
 /* Responsive design */
-@media (max-width: 400px) {
-    #auth-container, #signup-container, #profile-container, #game-container {
-        width: 90%;
-        padding: 20px;
-    }
+@media (max-width: 768px) {
+  #auth-container,
+  #signup-container {
+    padding: 32px;
+    max-width: 100%;
+  }
+
+  #auth-container h2,
+  #signup-container h2 {
+    font-size: 24px;
+  }
+
+  #game-container {
+    padding: 16px;
+  }
+
+  #start-screen h1 {
+    font-size: 48px;
+  }
+
+  #start-screen p {
+    font-size: 16px;
+  }
+
+  #guess-map {
+    height: 400px;
+  }
+
+  #hud {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #round-counter,
+  #score-display {
+    width: 100%;
+  }
+
+  #logout-btn {
+    top: 16px;
+    right: 16px;
+    padding: 8px 16px;
+    font-size: 12px;
+  }
 }
 
+@media (max-width: 480px) {
+  body {
+    padding: 8px;
+  }
 
+  #auth-container,
+  #signup-container,
+  #profile-container {
+    padding: 24px;
+    width: 100%;
+  }
+
+  #auth-container h2,
+  #signup-container h2 {
+    font-size: 20px;
+    margin-bottom: 24px;
+  }
+
+  input[type="email"],
+  input[type="password"],
+  button {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  #start-screen h1 {
+    font-size: 36px;
+  }
+
+  #start-screen {
+    gap: 20px;
+  }
+
+  #guess-map {
+    height: 300px;
+  }
+
+  #guess-section {
+    gap: 10px;
+  }
+
+  .countdown {
+    font-size: 24px;
+  }
+
+  #game-over-section h3 {
+    font-size: 20px;
+  }
+
+  #final-score {
+    font-size: 24px;
+  }
+
+  #rank-badge {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+}
