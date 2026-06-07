@@ -197,6 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("start-screen").style.display = "none";
     document.getElementById("play-screen").style.display = "block";
     initMap();
+    document.getElementById("guess-map").classList.add("active");
     startGame();
   });
 });
