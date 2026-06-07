@@ -4,50 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Mappie</title>
-
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
-
-  <!-- Load JavaScript files as modules -->
   <script src="firebase.js" type="module" defer></script>
-  <script src="script.js" type="module" defer></script>
   <script src="login.js" type="module" defer></script>
+  <script src="game.js" type="module" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
   <div id="auth-container">
-    <h2>Login</h2>
-    <input type="email" id="login-email" placeholder="Enter email" />
-    <input type="password" id="login-password" placeholder="Enter password" />
+    <h2>Mappie</h2>
+    <input type="email" id="login-email" placeholder="Email" />
+    <input type="password" id="login-password" placeholder="Password" />
     <button id="login-btn">Login</button>
     <button id="google-login-btn">Login with Google</button>
-    <p>Don't have an account? <a href="#" id="signup-link">Sign up here</a></p>
+    <p>No account? <a href="#" id="signup-link">Sign up</a></p>
   </div>
 
-  <div id="signup-container" style="display: none;">
+  <div id="signup-container" style="display:none;">
     <h2>Sign Up</h2>
-    <input type="email" id="signup-email" placeholder="Enter email" />
-    <input type="password" id="signup-password" placeholder="Enter password" />
+    <input type="email" id="signup-email" placeholder="Email" />
+    <input type="password" id="signup-password" placeholder="Password" />
     <button id="register-btn">Create Account</button>
-    <p>Already have an account? <a href="#" id="login-link">Back to login</a></p>
+    <p>Have an account? <a href="#" id="login-link">Log in</a></p>
   </div>
 
   <div id="profile-container" style="display:none;">
-    <h2>Welcome, <span id="user-email"></span></h2>
-    <button onclick="logout()">Logout</button>
+    <span id="user-email"></span>
+    <button id="logout-btn">Logout</button>
   </div>
 
   <div id="game-container" style="display:none;">
-    <h1>Guess the Country!</h1>
-    <div id="country-name">Loading country...</div>
-    <div id="guess-map" class="map"></div>
-    <button id="submit-guess">Submit Guess</button>
-    <div id="result"></div>
-    <div id="start-container">
-      <button id="start-game">Start Game</button>
+    <div id="start-screen">
+      <h1>Mappie</h1>
+      <p class="start-subtitle">A pin appears on the map. Name the country.</p>
+      <button id="start-game-btn">Start Game</button>
     </div>
-    <div id="score">Score: 0</div>
-    <div id="countdown" class="countdown" style="display: none;"></div>
+
+    <div id="play-screen" style="display:none;">
+      <div id="hud">
+        <span id="round-counter">Round 1 / 10</span>
+        <span id="score-display">Score: 0</span>
+      </div>
+
+      <div id="guess-map"></div>
+
+      <div id="guess-section">
+        <input
+          type="text"
+          id="guess-input"
+          list="country-suggestions"
+          placeholder="Type a country name…"
+          autocomplete="off"
+        />
+        <datalist id="country-suggestions"></datalist>
+        <button id="submit-btn">Submit Guess</button>
+      </div>
+
+      <div id="result-section" style="display:none;"></div>
+      <div id="game-over-section" style="display:none;"></div>
+    </div>
   </div>
 
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
