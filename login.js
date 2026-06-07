@@ -1,93 +1,85 @@
-import { auth } from "./firebase.js";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
-import { provider } from "./firebase.js";
+import { auth, provider } from "./firebase.js";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
+} from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
 
 document.addEventListener("DOMContentLoaded", function () {
-  const loginBtn = document.getElementById("login-btn");
-  const registerBtn = document.getElementById("register-btn");
-  const googleLoginBtn = document.getElementById("google-login-btn");
-  const signupLink = document.getElementById("signup-link");
-  const loginLink = document.getElementById("login-link");
-
-  // Login Function
-  loginBtn.onclick = async function () {
+  document.getElementById("login-btn").addEventListener("click", async () => {
     const email = document.getElementById("login-email").value;
     const password = document.getElementById("login-password").value;
-
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      Swal.fire("Success", "Logged in successfully!", "success");
-      updateUI(userCredential.user);
-    } catch (error) {
-      Swal.fire("Error", error.message, "error");
+      const { user } = await signInWithEmailAndPassword(auth, email, password);
+      Swal.fire("Success", "Logged in!", "success");
+      updateUI(user);
+    } catch (err) {
+      Swal.fire("Error", err.message, "error");
     }
-  };
+  });
 
-  // Register Function
-  registerBtn.onclick = async function () {
+  document.getElementById("register-btn").addEventListener("click", async () => {
     const email = document.getElementById("signup-email").value;
     const password = document.getElementById("signup-password").value;
-
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      Swal.fire("Success", "Account created successfully!", "success");
-      updateUI(userCredential.user);
-    } catch (error) {
-      Swal.fire("Error", error.message, "error");
+      const { user } = await createUserWithEmailAndPassword(auth, email, password);
+      Swal.fire("Success", "Account created!", "success");
+      updateUI(user);
+    } catch (err) {
+      Swal.fire("Error", err.message, "error");
     }
-  };
+  });
 
-  // Google Login Function
-  googleLoginBtn.onclick = async function () {
+  document.getElementById("google-login-btn").addEventListener("click", async () => {
     try {
-      const result = await signInWithPopup(auth, provider);
+      const { user } = await signInWithPopup(auth, provider);
       Swal.fire("Success", "Logged in with Google!", "success");
-      updateUI(result.user);
-    } catch (error) {
-      Swal.fire("Error", error.message, "error");
+      updateUI(user);
+    } catch (err) {
+      Swal.fire("Error", err.message, "error");
     }
-  };
+  });
 
-  // Logout Function
-  window.logout = async function () {
+  document.getElementById("logout-btn").addEventListener("click", async () => {
     try {
-      await auth.signOut();
-      Swal.fire("Success", "Logged out successfully!", "success");
+      await signOut(auth);
+      Swal.fire("Success", "Logged out!", "success");
       updateUI(null);
-    } catch (error) {
-      Swal.fire("Error", error.message, "error");
+    } catch (err) {
+      Swal.fire("Error", err.message, "error");
     }
-  };
+  });
 
-  // Navigation between Login and Sign-Up
-  signupLink.addEventListener("click", function (e) {
+  document.getElementById("signup-link").addEventListener("click", (e) => {
     e.preventDefault();
     document.getElementById("auth-container").style.display = "none";
     document.getElementById("signup-container").style.display = "flex";
   });
 
-  loginLink.addEventListener("click", function (e) {
+  document.getElementById("login-link").addEventListener("click", (e) => {
     e.preventDefault();
     document.getElementById("signup-container").style.display = "none";
     document.getElementById("auth-container").style.display = "flex";
   });
 
-  // Update UI based on user state
-  function updateUI(user) {
-    if (user) {
-      document.getElementById("auth-container").style.display = "none";
-      document.getElementById("signup-container").style.display = "none";
-      document.getElementById("profile-container").style.display = "block";
-      document.getElementById("game-container").style.display = "block";
-      document.getElementById("user-email").innerText = user.email;
-    } else {
-      document.getElementById("auth-container").style.display = "block";
-      document.getElementById("signup-container").style.display = "none";
-      document.getElementById("profile-container").style.display = "none";
-      document.getElementById("game-container").style.display = "none";
-    }
-  }
-
-  // Listen for auth state changes
-  auth.onAuthStateChanged(user => updateUI(user));
+  onAuthStateChanged(auth, (user) => updateUI(user));
 });
+
+function updateUI(user) {
+  if (user) {
+    document.getElementById("auth-container").style.display = "none";
+    document.getElementById("signup-container").style.display = "none";
+    document.getElementById("profile-container").style.display = "flex";
+    document.getElementById("game-container").style.display = "block";
+    document.getElementById("user-email").innerText = user.email;
+    document.getElementById("start-screen").style.display = "block";
+    document.getElementById("play-screen").style.display = "none";
+  } else {
+    document.getElementById("auth-container").style.display = "flex";
+    document.getElementById("signup-container").style.display = "none";
+    document.getElementById("profile-container").style.display = "none";
+    document.getElementById("game-container").style.display = "none";
+  }
+}
