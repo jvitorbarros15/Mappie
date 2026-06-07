@@ -14,7 +14,7 @@ import {
 } from "./leaderboard.js";
 
 const TOTAL_ROUNDS = 10;
-const COUNTRY_DATA_URL = "https://restcountries.com/v3.1/all";
+const COUNTRY_DATA_URL = "https://restcountries.com/v3.1/all?fields=name,latlng,flags";
 
 const ALIASES = {
   usa: "united states",
